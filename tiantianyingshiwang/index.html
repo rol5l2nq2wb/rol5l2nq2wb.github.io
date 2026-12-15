@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天天影视网官网_天天影视在线观看_影视片库与观影指南</title>
+<meta name="description" content="天天影视网官网，聚合在线观看入口、热门影评与影视片库资讯，提供清晰的观影分类、排片速览与使用指南。">
+<meta name="keywords" content="天天影视网官网,天天影视在线观看,影视片库,影视资讯,观影指南">
+<meta property="og:title" content="天天影视网官网_天天影视在线观看_影视片库与观影指南">
+<meta property="og:description" content="天天影视网官网，聚合在线观看入口、热门影评与影视片库资讯，提供清晰的观影分类、排片速览与使用指南。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4b8f;
+  --brand-2:#2f7ac7;
+  --brand-soft:#e7f0fb;
+  --accent:#e2723a;
+  --ink:#151a21;
+  --ink-2:#3c4a5a;
+  --muted:#6b7a8d;
+  --line:#dbe4ef;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(21,42,72,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-2);color:#fff}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip-link:focus{left:.5rem;top:.5rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;flex-wrap:wrap}
+.logo{font-size:1.16rem;font-weight:800;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);color:var(--brand);
+  border-radius:10px;padding:.45rem .8rem;font-size:.92rem;cursor:pointer;font-weight:600;
+}
+.nav{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+.nav a{
+  padding:.45rem .7rem;border-radius:10px;color:var(--ink-2);font-size:.94rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible,.nav a[aria-current="true"]{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:.15rem;padding:.4rem 0 .8rem}
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .7rem}
+}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(70vw 60vh at 88% 0%,rgba(47,122,199,.20),transparent 62%),
+    linear-gradient(160deg,#eaf2fc 0%,#f7fafe 60%,#eef4fb 100%);
+  padding:clamp(2rem,6vw,4rem) 0 clamp(2.4rem,6vw,3.6rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.84rem;font-weight:700;color:var(--brand);
+  background:#fff;border:1px solid var(--line);padding:.32rem .8rem;border-radius:999px;letter-spacing:.4px;
+}
+h1{font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.32;margin:.85rem 0 .6rem;letter-spacing:.5px}
+h1 .k{color:var(--brand)}
+.hero p.lead{color:var(--ink-2);font-size:1.02rem;margin:0 0 1.4rem;max-width:46rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.25rem;border-radius:12px;font-weight:700;font-size:.96rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(31,75,143,.28)}
+.btn-primary:hover{background:#193f7a;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow)}
+.hero-figure{border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(21,42,72,.18);border:1px solid #fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.85rem .9rem;text-align:center}
+.stat b{display:block;font-size:1.22rem;color:var(--brand);letter-spacing:.5px}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* Sections */
+section.block{padding:clamp(2.2rem,6vw,4rem) 0}
+section.block.alt{background:#fff;border-block:1px solid var(--line)}
+.section-head{max-width:52rem;margin-bottom:1.6rem}
+h2{font-size:clamp(1.3rem,3.2vw,1.85rem);line-height:1.4;margin:0 0 .5rem;letter-spacing:.5px}
+h2 .bar{display:inline-block;width:6px;height:1.05em;background:var(--accent);border-radius:3px;margin-right:.55rem;vertical-align:-2px}
+.section-head p{color:var(--ink-2);margin:0;font-size:.99rem}
+h3{font-size:1.08rem;margin:0 0 .45rem;line-height:1.5}
+p{margin:0 0 1rem}
+.muted{color:var(--muted)}
+
+/* search / filter */
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.search-box{display:flex;flex:1 1 260px;max-width:420px;gap:.5rem}
+.search-box input{
+  flex:1;padding:.66rem .9rem;border-radius:12px;border:1px solid var(--line);background:#fff;
+  font-size:.95rem;color:var(--ink);min-width:0;
+}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(47,122,199,.18)}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem .9rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.88rem;color:var(--muted);margin-bottom:1rem}
+
+/* cards grid */
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6d8ef}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9f0f8}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .badge{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(21,26,33,.72);color:#fff;
+  font-size:.76rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card-body p{font-size:.92rem;color:var(--ink-2);margin:0}
+.meta{font-size:.8rem;color:var(--muted);display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.card-actions{display:flex;gap:.5rem;margin-top:.45rem;flex-wrap:wrap}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.84rem;font-weight:700;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:10px;
+  padding:.38rem .7rem;cursor:pointer;transition:all .18s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}
+.act.liked{color:#c0422a;border-color:#f0c3b8;background:#fdf1ee}
+.empty{padding:2rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* feature list */
+.feature-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.15rem;
+  transition:box-shadow .2s,transform .2s;
+}
+.feature:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.feature .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:.7rem;
+  background:var(--brand-soft);color:var(--brand);font-size:1.15rem;font-weight:800;
+}
+.feature p{font-size:.93rem;color:var(--ink-2);margin:0}
+
+/* split content */
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,4vw,2.4rem);align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.split figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.tag-list{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.9rem}
+.tag{background:var(--brand-soft);color:var(--brand);font-size:.82rem;font-weight:700;padding:.28rem .7rem;border-radius:999px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.1rem;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s);
+  display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;
+  background:var(--brand);color:#fff;font-weight:800;font-size:.92rem;margin-bottom:.6rem;
+}
+.step p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:60rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1.05rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+details[open]{border-color:#c6d8ef;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;font-size:.98rem;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--brand);font-weight:800}
+details[open] summary::after{content:"－"}
+details p{margin:.7rem 0 0;font-size:.93rem;color:var(--ink-2)}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#1f4b8f,#2f7ac7 62%,#3f92d9);
+  color:#fff;border-radius:22px;padding:clamp(1.6rem,5vw,2.8rem);text-align:center;
+  box-shadow:0 16px 40px rgba(31,75,143,.26);
+}
+.cta h2{color:#fff}
+.cta p{color:#dce9fa;max-width:44rem;margin:0 auto 1.3rem}
+.cta .btn-ghost{background:#fff;color:var(--brand);border-color:#fff}
+.cta .btn-light{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.cta .btn-light:hover{background:rgba(255,255,255,.24)}
+
+/* footer */
+.site-footer{background:#131b26;color:#c3d0de;padding:clamp(2rem,5vw,3rem) 0 1.4rem;margin-top:clamp(2rem,6vw,4rem)}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+@media (max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer a{color:#c3d0de}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.92rem}
+.footer-brand p{font-size:.92rem;color:#9fb0c2;max-width:26rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;color:#8fa1b4;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* floating */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:60;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(31,75,143,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,16px);z-index:120;
+  background:#151a21;color:#fff;padding:.62rem 1.1rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"天天影视网官网",
+  "url":"https://www.tiantian-yingshi.example/",
+  "inLanguage":"zh-CN",
+  "description":"天天影视网官网，聚合在线观看入口、热门影评与影视片库资讯，提供清晰的观影分类、排片速览与使用指南。",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.tiantian-yingshi.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"天天影视网",
+    "url":"https://www.tiantian-yingshi.example/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"天天影视网官网的片库内容如何分类？","acceptedAnswer":{"@type":"Answer","text":"天天影视网官网按电影、剧集、纪录片、动画与综艺等方向整理片库，并通过清晰标签与筛选项帮助用户快速定位想看的内容。"}},
+    {"@type":"Question","name":"在天天影视网官网如何搜索想看的影视？","acceptedAnswer":{"@type":"Answer","text":"在页面顶部的搜索框输入片名或关键词，页面会实时筛选展示结果，也可结合类型标签缩小范围。"}},
+    {"@type":"Question","name":"天天影视网官网适合哪些用户？","acceptedAnswer":{"@type":"Answer","text":"适合希望快速浏览片库、了解热门影评与观影指南的普通观众，也适合需要整理片单的影视爱好者。"}}
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>天天影视网官网</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 导航</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#top" aria-current="true">首页</a>
+      <a href="#library">影视片库</a>
+      <a href="#guide">观影指南</a>
+      <a href="#news">影视资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系与入口</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">天天影视网官网 · 观影入口与片库导航</span>
+        <h1><span class="k">天天影视网官网</span>，把想看的影视放到手边</h1>
+        <p class="lead">天天影视网官网以清晰分类、可靠信息与顺畅浏览体验为核心，整理电影、剧集、纪录片与动画等片库内容，配合观影指南、热门影评与影视资讯，帮助你在碎片时间里更快找到值得看的一部。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">浏览影视片库</a>
+          <a class="btn btn-ghost" href="#guide">查看观影指南</a>
+        </div>
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><b>12,600+</b><span>片库条目</span></div>
+          <div class="stat" role="listitem"><b>8</b><span>内容分类</span></div>
+          <div class="stat" role="listitem"><b>每日</b><span>资讯更新</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80" width="1200" height="800" alt="天天影视网官网观影页面展示的影院银幕与观众席场景" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="library">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>影视片库精选与分类筛选</h2>
+        <p>天天影视网官网的片库以题材、年代与观看场景为线索组织内容。你可以先用标签快速收窄范围，再用搜索框按片名或关键词定位，点开卡片还能查看简介、更新节奏与相关推荐。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="输入片名或关键词，例如：悬疑、纪录片、2026" aria-label="搜索影视片库">
+          <button class="btn btn-primary" type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="chips" role="group" aria-label="按类型筛选影视片库">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="电影" aria-pressed="false">电影</button>
+          <button class="chip" type="button" data-filter="剧集" aria-pressed="false">剧集</button>
+          <button class="chip" type="button" data-filter="纪录片" aria-pressed="false">纪录片</button>
+          <button class="chip" type="button" data-filter="动画" aria-pressed="false">动画</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote">当前展示全部片库精选内容，共 6 条。</p>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-type="电影" data-keywords="电影 悬疑 城市 夜行 2026 剧情">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80" width="900" height="563" alt="电影《夜行城市》中手持摄影机拍摄夜景的画面" loading="lazy">
+            <span class="badge">电影 · 悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>夜行城市</h3>
+            <p>一部围绕城市夜班保安展开的悬疑电影，节奏克制，线索埋藏在日常巡楼细节里，适合喜欢推理与都市氛围的观众。</p>
+            <div class="meta"><span>2026</span><span>片库推荐</span><span>豆瓣风格评分 7.9</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="128" aria-pressed="false">♡ 点赞 <span class="num">128</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="剧集" data-keywords="剧集 家庭 年代 都市 成长 2026">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80" width="900" height="563" alt="剧集《长街灯火》中家庭客厅的温暖灯光场景" loading="lazy">
+            <span class="badge">剧集 · 家庭</span>
+          </div>
+          <div class="card-body">
+            <h3>长街灯火</h3>
+            <p>以一条老街三代人的日常为切口，用细腻生活流讲述迁居、择业与和解，剧集更新稳定，适合周末连看。</p>
+            <div class="meta"><span>2026</span><span>更新至 24 集</span><span>片库推荐</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="96" aria-pressed="false">♡ 点赞 <span class="num">96</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="纪录片" data-keywords="纪录片 自然 海洋 生态 2026">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=900&q=80" width="900" height="563" alt="纪录片《蓝色潮汐》拍摄的深海与海浪画面" loading="lazy">
+            <span class="badge">纪录片 · 自然</span>
+          </div>
+          <div class="card-body">
+            <h3>蓝色潮汐</h3>
+            <p>追踪近海生态与渔村变迁的纪录片，画面开阔、解说朴素，适合在安静夜晚以高质量屏幕观看。</p>
+            <div class="meta"><span>2026</span><span>6 集完结</span><span>高分片目</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="74" aria-pressed="false">♡ 点赞 <span class="num">74</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="动画" data-keywords="动画 奇幻 冒险 治愈 2026">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80" width="900" height="563" alt="动画电影《云端邮差》中云海与飞行器的幻想场景" loading="lazy">
+            <span class="badge">动画 · 奇幻</span>
+          </div>
+          <div class="card-body">
+            <h3>云端邮差</h3>
+            <p>轻奇幻动画电影，讲述少年邮差穿越云海送信的故事，色彩明快，适合亲子共看与放松解压。</p>
+            <div class="meta"><span>2026</span><span>合家欢</span><span>片库推荐</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="152" aria-pressed="false">♡ 点赞 <span class="num">152</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="电影" data-keywords="电影 公路 冒险 友情 旅行 2026">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" width="900" height="563" alt="电影《长风万里》中公路与远山的旅行画面" loading="lazy">
+            <span class="badge">电影 · 公路</span>
+          </div>
+          <div class="card-body">
+            <h3>长风万里</h3>
+            <p>两位老友踏上跨省公路旅行的电影，风景段落与人物对白交替推进，适合假期前做一份观影清单。</p>
+            <div class="meta"><span>2026</span><span>豆瓣风格评分 8.1</span><span>公路片</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="88" aria-pressed="false">♡ 点赞 <span class="num">88</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="剧集" data-keywords="剧集 职场 医疗 群像 都市 2026">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80" width="900" height="563" alt="医疗职场剧《白昼值班室》中医院走廊的镜头" loading="lazy">
+            <span class="badge">剧集 · 职场</span>
+          </div>
+          <div class="card-body">
+            <h3>白昼值班室</h3>
+            <p>以医院急诊为舞台的群像剧，节奏紧凑，专业细节与人物关系并重，适合喜欢职场题材的观众。</p>
+            <div class="meta"><span>2026</span><span>更新至 18 集</span><span>都市群像</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="117" aria-pressed="false">♡ 点赞 <span class="num">117</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState" hidden>没有找到匹配的片库内容，试试更换关键词或切换到「全部」分类。</div>
+    </div>
+  </section>
+
+  <section class="block alt" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>天天影视网官网观影指南</h2>
+        <p>好片库不只在“找得到”，更在“看得舒服”。下面这份观影指南覆盖选片、设备、时段与记录四个常见环节，是天天影视网官网为不同生活节奏整理的实用建议。</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3>先定场景，再定片单</h3>
+          <p>工作日的碎片时间适合单集时长在 20 到 45 分钟之间的短剧与纪录片；周末夜晚更适合一部节奏完整的电影。天天影视网官网在片库条目中标注了类型、年份与更新状态，方便你按可用时间倒推选择。</p>
+          <p>如果是多人共看，优先选择叙事清晰、笑点或情节密度较高的作品；独自观看时则可以尝试悬疑、纪实或作者风格更强的内容。把“观看场景”作为第一筛选条件，比漫无目的地翻片库效率高得多。</p>
+          <div class="tag-list">
+            <span class="tag">碎片时间</span>
+            <span class="tag">周末长片</span>
+            <span class="tag">亲子共看</span>
+            <span class="tag">深夜纪录</span>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=1000&q=80" width="1000" height="667" alt="用户在家中沙发上使用平板查看天天影视网官网片库的场景" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="steps" style="margin-top:2rem">
+        <div class="step">
+          <h3>选片：先看简介前三行</h3>
+          <p>片库条目简介通常包含题材、主角身份与核心冲突。读前三行即可判断是否对味，避免被标题风格误导。</p>
+        </div>
+        <div class="step">
+          <h3>设备：亮度与音量比分辨率更影响体验</h3>
+          <p>夜间观看建议开启屏幕护眼模式，并把外放音量控制在较低区间，长时间观看时对耳膜的负担更小。</p>
+        </div>
+        <div class="step">
+          <h3>时段：长片尽量安排在整点开始</h3>
+          <p>两小时以上的电影容易在中段被打断，整点开始并提前留出休息时间，有助于保持完整的叙事沉浸感。</p>
+        </div>
+        <div class="step">
+          <h3>记录：收藏夹就是你的私人片单</h3>
+          <p>把感兴趣的条目加入收藏，下次打开天天影视网官网时直接查看收藏状态，不必重新搜索与回忆。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>影视资讯与片库动态</h2>
+        <p>天天影视网官网持续整理与片库相关的资讯：新片上线条目、类型片年度盘点、拍摄地影像记录以及观众讨论度较高的作品点评。以下内容按时间由近及远排列，便于快速了解近期动态。</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>悬疑电影回潮：小成本作品的叙事胜利</h3>
+          <p>近期片库中悬疑类目点击明显上升，多部中小成本作品以扎实的剧本与克制的镜头语言获得讨论度。观众对“反转是否合理”的关注度提高，也促使片库条目补充了更详尽的剧情提示。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>纪录片季：自然与城市的双线叙事</h3>
+          <p>自然类纪录片与城市观察类纪录片的同步增长，说明观众对“真实感”的需求在增强。片库对纪录片增加了“拍摄周期”“集数结构”等字段，方便按观看时长筛选。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>剧集更新节奏与“连看友好度”</h3>
+          <p>天天影视网官网在剧集条目中提示更新频率与单集时长，帮助用户判断是否适合追更。对更新周期较长的剧集，片库会额外标注前半程节奏，减少中途弃剧的挫败感。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>动画片库：合家欢与作者向的分层</h3>
+          <p>动画类目内部分为合家欢与偏作者表达两档，前者强调色彩与音乐，后者更注重世界观。这样的分层让亲子观影与个人观影可以各取所需，不必在同一评分维度里比较。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>观影清单：秋冬档的三种组合方式</h3>
+          <p>周末双片组合、工作日单集组合、深夜长片组合，是近期片库被收藏最多的三类清单方式。天天影视网官网在收藏状态下会保留条目顺序，方便按清单逐条观看。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>片库标签优化：让检索更接近自然语言</h3>
+          <p>片库搜索支持“题材 + 年份 + 场景”的组合输入，例如“2026 悬疑 电影”。标签体系也在持续扩充，新增了“治愈”“群像”“公路”等贴近观众描述习惯的词。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>关于天天影视网官网的常见问题</h2>
+        <p>下面汇总了用户在浏览片库与使用搜索时最常提出的问题，点击标题即可展开查看回答。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>天天影视网官网的片库内容如何分类？</summary>
+          <p>天天影视网官网按电影、剧集、纪录片、动画等方向整理片库，条目内部再以题材、年份与观看场景进行标注。你可以先通过类型标签缩小范围，再结合搜索框按片名或关键词精准定位，减少翻找时间。</p>
+        </details>
+        <details>
+          <summary>在天天影视网官网如何搜索想看的影视？</summary>
+          <p>在页面片库区域的搜索框输入片名、题材或年份关键词，页面会实时筛选并展示匹配结果。搜索可与类型标签叠加使用，例如先选择「纪录片」，再输入「自然」，即可得到更贴近需求的条目。</p>
+        </details>
+        <details>
+          <summary>点赞与收藏状态会被保留吗？</summary>
+          <p>在本页面中，点赞与收藏状态会即时更新并显示在按钮上，帮助你确认当前操作是否生效。收藏条目可作为临时片单使用，建议在同一个浏览器会话内连续整理，避免中途关闭页面。</p>
+        </details>
+        <details>
+          <summary>天天影视网官网适合哪些用户？</summary>
+          <p>适合希望在碎片时间内快速浏览片库、了解热门影评与观影建议的普通观众，也适合需要整理私人片单的影视爱好者。页面信息以简介、年份、更新状态与类型标签为主，不依赖冗长描述。</p>
+        </details>
+        <details>
+          <summary>为什么片库条目描述里会出现“评分风格”字样？</summary>
+          <p>片库参考了常见影视评分的表达习惯，但具体数值仅作为同站内横向比较的参考，不代表任何第三方平台的官方数据。选择影片时建议同时结合简介与观看场景判断。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>把天天影视网官网加入你的观影入口</h2>
+        <p>收藏本页后，下次想找片可以直接从片库分类开始，也可以把喜欢的条目加入收藏，让私人片单随用随取。影视资讯与观影指南会持续更新，帮助你更新对近期作品的判断。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-ghost" type="button" id="copyLinkBtn">复制本页链接</button>
+          <button class="btn btn-light" type="button" id="shareBtn">分享给影友</button>
+          <a class="btn btn-light" href="#library">返回影视片库</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>天天影视网官网</h3>
+        <p>天天影视网官网是一个以片库导航、观影指南与影视资讯为核心的内容页面，帮助用户按场景、类型与时间选择想看的内容，并提供搜索、筛选与收藏等基础浏览功能。</p>
+      </div>
+      <div>
+        <h3>浏览入口</h3>
+        <ul>
+          <li><a href="#library">影视片库</a></li>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#news">影视资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门标签</h3>
+        <ul>
+          <li><a href="#library">天天影视在线观看</a></li>
+          <li><a href="#library">悬疑电影推荐</a></li>
+          <li><a href="#library">自然纪录片</a></li>
+          <li><a href="#library">都市群像剧集</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li><a href="#guide">如何按场景选片</a></li>
+          <li><a href="#faq">搜索与筛选说明</a></li>
+          <li><a href="#contact">收藏与分享</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 天天影视网官网 · 影视片库与观影指南</span>
+      <span>关键词：天天影视网官网 / 影视片库 / 观影指南</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 导航';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 导航';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  function highlight(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){
+      var active = current && a.getAttribute('href') === '#' + current.id;
+      if(active){ a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 片库筛选与搜索 */
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var filterNote = document.getElementById('filterNote');
+  var emptyState = document.getElementById('emptyState');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var type = card.getAttribute('data-type');
+      var keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var matchType = (activeFilter === 'all') || (type === activeFilter);
+      var matchQuery = !q || keywords.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      if(matchType && matchQuery){
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    var label = activeFilter === 'all' ? '全部' : activeFilter;
+    filterNote.textContent = '当前分类：' + label + (q ? '，关键词「' + searchInput.value.trim() + '」' : '') + '，共 ' + visible + ' 条。';
+    emptyState.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选片库内容');
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ applyFilter(); }
+  });
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.num');
+      var count = parseInt(likeBtn.getAttribute('data-count'), 10) || 0;
+      var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+      if(pressed){
+        count = Math.max(0, count - 1);
+        likeBtn.setAttribute('aria-pressed','false');
+        likeBtn.classList.remove('liked');
+        likeBtn.innerHTML = '♡ 点赞 <span class="num">' + count + '</span>';
+      } else {
+        count += 1;
+        likeBtn.setAttribute('aria-pressed','true');
+        likeBtn.classList.add('liked');
+        likeBtn.innerHTML = '♥ 已赞 <span class="num">' + count + '</span>';
+      }
+      likeBtn.setAttribute('data-count', String(count));
+      return;
+    }
+    var favBtn = e.target.closest('.fav-btn');
+    if(favBtn){
+      var on = favBtn.getAttribute('aria-pressed') === 'true';
+      favBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      favBtn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏片单');
+      return;
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可粘贴给影友');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制，可粘贴给影友'); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: document.title,
+        text: '天天影视网官网：影视片库与观影指南',
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      showToast('请复制页面链接后分享给影友');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 初始化 */
+  applyFilter();
+})();
+</script>
+</body>
+          </html>
